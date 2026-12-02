@@ -31,11 +31,11 @@ function initTabs() {
 
     btnTabFilters.addEventListener('click', () => {
         uiState.activeTab = 'filters';
-        btnTabFilters.classList.add('text-blue-400', 'border-blue-400');
-        btnTabFilters.classList.remove('text-gray-400', 'border-transparent');
+        btnTabFilters.classList.add('text-[#C2410C]', 'border-[#C2410C]', 'bg-[#EFECE5]', 'hover:text-[#C2410C]');
+        btnTabFilters.classList.remove('text-[#756C61]', 'border-transparent', 'hover:text-[#1F1B17]');
 
-        btnTabTransform.classList.add('text-gray-400', 'border-transparent');
-        btnTabTransform.classList.remove('text-blue-400', 'border-blue-400');
+        btnTabTransform.classList.add('text-[#756C61]', 'border-transparent', 'hover:text-[#1F1B17]');
+        btnTabTransform.classList.remove('text-[#C2410C]', 'border-[#C2410C]', 'bg-[#EFECE5]', 'hover:text-[#C2410C]');
 
         panelFilters.classList.remove('hidden');
         panelTransform.classList.add('hidden');
@@ -44,11 +44,11 @@ function initTabs() {
 
     btnTabTransform.addEventListener('click', () => {
         uiState.activeTab = 'transform';
-        btnTabTransform.classList.add('text-blue-400', 'border-blue-400');
-        btnTabTransform.classList.remove('text-gray-400', 'border-transparent');
+        btnTabTransform.classList.add('text-[#C2410C]', 'border-[#C2410C]', 'bg-[#EFECE5]', 'hover:text-[#C2410C]');
+        btnTabTransform.classList.remove('text-[#756C61]', 'border-transparent', 'hover:text-[#1F1B17]');
 
-        btnTabFilters.classList.add('text-gray-400', 'border-transparent');
-        btnTabFilters.classList.remove('text-blue-400', 'border-blue-400');
+        btnTabFilters.classList.add('text-[#756C61]', 'border-transparent', 'hover:text-[#1F1B17]');
+        btnTabFilters.classList.remove('text-[#C2410C]', 'border-[#C2410C]', 'bg-[#EFECE5]', 'hover:text-[#C2410C]');
 
         panelTransform.classList.remove('hidden');
         panelFilters.classList.add('hidden');

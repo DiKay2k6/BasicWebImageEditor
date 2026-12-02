@@ -21,11 +21,11 @@ import {
 function updateResizeLockUI(btnResizeLock) {
     if (!btnResizeLock) return;
     if (transformState.resizeLock) {
-        btnResizeLock.classList.add('text-blue-400');
-        btnResizeLock.classList.remove('text-gray-500');
+        btnResizeLock.classList.add('text-[#C2410C]');
+        btnResizeLock.classList.remove('text-[#92887B]');
     } else {
-        btnResizeLock.classList.add('text-gray-500');
-        btnResizeLock.classList.remove('text-blue-400');
+        btnResizeLock.classList.add('text-[#92887B]');
+        btnResizeLock.classList.remove('text-[#C2410C]');
     }
 }
 

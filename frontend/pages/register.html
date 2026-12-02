@@ -1,98 +1,98 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Image Editor - Đăng ký</title>
+    <title>ImageEditor - Đăng ký</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
+<body class="canvas-surface text-[#3B342D] min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-sm">
+        <!-- Brand -->
+        <a href="../index.html" class="inline-flex items-center gap-2.5 mb-6 group">
+            <div class="w-8 h-8 rounded-lg bg-[#C2410C] flex items-center justify-center text-[#FAF8F4] text-xs shadow-sm shadow-[#C2410C]/25">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <span class="font-semibold text-sm tracking-tight text-[#1F1B17] group-hover:text-[#C2410C] transition-colors">ImageEditor</span>
+        </a>
 
-<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center relative overflow-x-hidden px-4 py-8">
-    <!-- Background Decor -->
-    <div
-        class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob">
-    </div>
-    <div
-        class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000">
-    </div>
+        <!-- Auth Card -->
+        <div class="bg-[#F7F5F0] border border-[#CFC8BB] rounded-2xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(31,27,23,0.09)]">
+            <div class="mb-6">
+                <h1 class="text-lg font-semibold text-[#1F1B17]">Tạo tài khoản</h1>
+                <p class="text-xs text-[#756C61] mt-1">Lưu lại lịch sử chỉnh sửa và quản lý hồ sơ cá nhân</p>
+            </div>
 
-    <div class="glass-dark p-8 rounded-2xl shadow-2xl w-full max-w-md relative z-10">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                Tạo Tài Khoản</h1>
-            <p class="text-gray-400 mt-2">Bắt đầu hành trình sáng tạo của bạn</p>
+            <form id="register-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="register-name" class="block text-xs font-medium text-[#473F37] mb-1.5">Tên hiển thị</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="register-name" name="display_name" type="text" autocomplete="nickname" required minlength="2" maxlength="50"
+                            class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none"
+                            placeholder="Tên của bạn">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="register-email" class="block text-xs font-medium text-[#473F37] mb-1.5">Email</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254"
+                            class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none"
+                            placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="register-password" class="block text-xs font-medium text-[#473F37] mb-1.5">Mật khẩu</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="128"
+                            class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none"
+                            placeholder="Tối thiểu 6 ký tự">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="register-confirm" class="block text-xs font-medium text-[#473F37] mb-1.5">Xác nhận mật khẩu</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-check-double text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="register-confirm" type="password" autocomplete="new-password" required maxlength="128"
+                            class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none"
+                            placeholder="Nhập lại mật khẩu">
+                    </div>
+                </div>
+
+                <p id="register-message" class="hidden text-xs text-[#B91C1C]" role="alert"></p>
+
+                <button id="btn-register" type="submit" class="w-full py-2.5 bg-[#C2410C] hover:bg-[#9A3412] rounded-lg text-sm font-semibold text-[#FAF8F4] shadow-sm shadow-[#C2410C]/20 transition-colors cursor-pointer">
+                    Đăng ký
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-[#E2DDD3] text-center text-xs text-[#756C61]">
+                Đã có tài khoản?
+                <a id="link-login" href="login.html" class="text-[#C2410C] hover:text-[#9A3412] font-semibold transition-colors ml-1">Đăng nhập</a>
+            </div>
         </div>
 
-        <form id="register-form" class="space-y-5" novalidate>
-            <div>
-                <label for="register-name" class="block text-sm font-medium text-gray-300 mb-2">Tên hiển thị</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-user text-gray-400"></i>
-                    </div>
-                    <input id="register-name" name="display_name" type="text" autocomplete="nickname" required minlength="2" maxlength="50"
-                        class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
-                        placeholder="Tên của bạn">
-                </div>
-            </div>
-
-            <div>
-                <label for="register-email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-envelope text-gray-400"></i>
-                    </div>
-                    <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254"
-                        class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
-                        placeholder="your@email.com">
-                </div>
-            </div>
-
-            <div>
-                <label for="register-password" class="block text-sm font-medium text-gray-300 mb-2">Mật khẩu</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-lock text-gray-400"></i>
-                    </div>
-                    <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="128"
-                        class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
-                        placeholder="Tối thiểu 6 ký tự">
-                </div>
-            </div>
-
-            <div>
-                <label for="register-confirm" class="block text-sm font-medium text-gray-300 mb-2">Xác nhận mật khẩu</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-check-double text-gray-400"></i>
-                    </div>
-                    <input id="register-confirm" type="password" autocomplete="new-password" required maxlength="128"
-                        class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
-                        placeholder="Nhập lại mật khẩu">
-                </div>
-            </div>
-
-            <p id="register-message" class="hidden text-sm text-red-400" role="alert"></p>
-
-            <button id="btn-register" type="submit"
-                class="w-full py-3 mt-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 rounded-xl font-semibold text-white shadow-lg transform hover:-translate-y-0.5 transition-all focus:ring-4 focus:ring-purple-500/50">
-                Đăng Ký
-            </button>
-        </form>
-
-        <div class="mt-8 text-center">
-            <p class="text-gray-400">Đã có tài khoản? <a id="link-login" href="login.html"
-                    class="text-purple-400 hover:text-purple-300 font-semibold transition-colors">Đăng nhập</a></p>
-        </div>
-
-        <div class="mt-6 text-center">
-            <a href="../index.html" class="text-sm text-gray-500 hover:text-gray-300 transition-colors"><i class="fas fa-arrow-left mr-2"></i>Quay lại Editor (Khách)</a>
+        <div class="mt-5 text-center">
+            <a href="../index.html" class="text-xs text-[#635A50] hover:text-[#1F1B17] transition-colors">
+                <i class="fas fa-arrow-left mr-1.5"></i>Quay lại Editor (Khách)
+            </a>
         </div>
     </div>
 
     <script type="module" src="../assets/js/pages/register.js"></script>
 </body>
-
 </html>

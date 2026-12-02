@@ -88,11 +88,12 @@ function showTab(tab) {
     const active = TABS.includes(tab) ? tab : 'profile';
     document.querySelectorAll('.profile-tab').forEach((btn) => {
         const isActive = btn.dataset.tab === active;
-        btn.classList.toggle('bg-gray-800', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('font-medium', isActive);
-        btn.classList.toggle('text-gray-400', !isActive);
-        btn.classList.toggle('hover:bg-gray-800/50', !isActive);
+        btn.classList.toggle('bg-[#FBEAE2]', isActive);
+        btn.classList.toggle('text-[#9A3412]', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-[#574F46]', !isActive);
+        btn.classList.toggle('hover:bg-[#EFECE5]', !isActive);
+        btn.classList.toggle('hover:text-[#1F1B17]', !isActive);
         btn.setAttribute('aria-selected', String(isActive));
     });
     TABS.forEach((name) => $(`panel-${name}`).classList.toggle('hidden', name !== active));

@@ -3,115 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Image Editor - Workspace</title>
+    <title>ImageEditor - Không gian chỉnh sửa</title>
     <link rel="stylesheet" href="./assets/css/style.css">
-    <style>
-        .glass-panel { background-color: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .tool-slider { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 2px; background: #4b5563; outline: none; }
-        .tool-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #3b82f6; cursor: pointer; }
-        /* Custom scrollbar for sidebar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
-
-        /* Crop Overlay & Selection Box Styles */
-        #crop-overlay {
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            overflow: hidden;
-            cursor: crosshair;
-            z-index: 15;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: none;
-        }
-        #crop-selection-box {
-            position: absolute;
-            border: 2px solid #38bdf8;
-            background-color: rgba(56, 189, 248, 0.08);
-            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
-            cursor: move;
-            box-sizing: border-box;
-            touch-action: none;
-        }
-        #crop-selection-box::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border: 1px dashed rgba(255, 255, 255, 0.45);
-            pointer-events: none;
-        }
-        .crop-handle {
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background-color: #ffffff;
-            border: 2px solid #0284c7;
-            border-radius: 2px;
-            z-index: 20;
-            box-sizing: border-box;
-            touch-action: none;
-        }
-        .crop-handle[data-handle="nw"] { top: -6px; left: -6px; cursor: nwse-resize; }
-        .crop-handle[data-handle="n"]  { top: -6px; left: calc(50% - 6px); cursor: ns-resize; }
-        .crop-handle[data-handle="ne"] { top: -6px; right: -6px; cursor: nesw-resize; }
-        .crop-handle[data-handle="e"]  { top: calc(50% - 6px); right: -6px; cursor: ew-resize; }
-        .crop-handle[data-handle="se"] { bottom: -6px; right: -6px; cursor: nwse-resize; }
-        .crop-handle[data-handle="s"]  { bottom: -6px; left: calc(50% - 6px); cursor: ns-resize; }
-        .crop-handle[data-handle="sw"] { bottom: -6px; left: -6px; cursor: nesw-resize; }
-        .crop-handle[data-handle="w"]  { top: calc(50% - 6px); left: -6px; cursor: ew-resize; }
-        #crop-size-badge {
-            position: absolute;
-            top: -26px;
-            left: 0;
-            background-color: rgba(2, 132, 199, 0.95);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 6px;
-            border-radius: 4px;
-            white-space: nowrap;
-            pointer-events: none;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-            z-index: 25;
-        }
-    </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-900 text-gray-200 h-screen flex flex-col overflow-hidden">
-    
+<body class="bg-[#E5E0D6] text-[#3B342D] h-screen flex flex-col overflow-hidden">
+
     <!-- Header -->
-    <header class="glass-panel h-14 flex items-center justify-between px-6 z-20 shadow-md">
-        <div class="flex items-center space-x-2">
-            <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg">
+    <header class="h-14 bg-[#EFECE5] border-b border-[#D4CEC2] px-4 sm:px-5 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#C2410C] flex items-center justify-center text-[#FAF8F4] text-xs shadow-sm shadow-[#C2410C]/25">
                 <i class="fas fa-layer-group"></i>
             </div>
-            <h1 class="font-bold text-lg tracking-wide text-gray-100">ImageEditor</h1>
+            <h1 class="font-semibold text-sm tracking-tight text-[#1F1B17]">ImageEditor</h1>
         </div>
-        
-        <div class="flex items-center space-x-2">
-            <button id="btn-undo" class="px-3 py-1.5 rounded-lg text-sm text-gray-400 transition-colors opacity-50 cursor-not-allowed" title="Undo (Ctrl+Z)" disabled>
-                <i class="fas fa-undo"></i>
+
+        <div class="flex items-center gap-2">
+            <!-- Undo / Redo -->
+            <div class="flex items-center bg-[#E4DFD5] border border-[#CFC8BB] rounded-lg p-0.5">
+                <button id="btn-undo" type="button" class="w-8 h-7 rounded-md text-xs text-[#635A50] transition-colors opacity-40 cursor-not-allowed flex items-center justify-center" title="Hoàn tác (Ctrl+Z)" disabled>
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button id="btn-redo" type="button" class="w-8 h-7 rounded-md text-xs text-[#635A50] transition-colors opacity-40 cursor-not-allowed flex items-center justify-center" title="Làm lại (Ctrl+Y / Ctrl+Shift+Z)" disabled>
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <div class="w-px h-5 bg-[#CFC8BB] mx-0.5"></div>
+
+            <button id="btn-save-history" type="button" class="h-8.5 px-3.5 rounded-lg text-xs font-medium bg-[#F8F6F1] hover:bg-[#FAF8F4] border border-[#CFC8BB] hover:border-[#B9B0A0] text-[#3A342D] shadow-[0_1px_2px_rgba(31,27,23,0.05)] transition-colors flex items-center cursor-pointer" title="Lưu ảnh đã chỉnh sửa vào lịch sử (cần đăng nhập)">
+                <i class="fas fa-cloud-upload-alt mr-2 text-[#C2410C]"></i> Lưu
             </button>
-            <button id="btn-redo" class="px-3 py-1.5 rounded-lg text-sm text-gray-400 transition-colors opacity-50 cursor-not-allowed" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>
-                <i class="fas fa-redo"></i>
-            </button>
-            <div class="w-px h-5 bg-gray-700 mx-2"></div>
-            <button id="btn-save-history" class="px-4 py-1.5 rounded-lg text-sm font-medium bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 shadow transition-colors flex items-center" title="Lưu ảnh đã chỉnh sửa vào lịch sử (cần đăng nhập)">
-                <i class="fas fa-cloud-upload-alt mr-2"></i> Lưu
-            </button>
-            <button id="btn-download" class="px-4 py-1.5 rounded-lg text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white shadow transition-colors flex items-center">
+            <button id="btn-download" type="button" class="h-8.5 px-3.5 rounded-lg text-xs font-semibold bg-[#C2410C] hover:bg-[#9A3412] text-[#FAF8F4] shadow-sm shadow-[#C2410C]/20 transition-colors flex items-center cursor-pointer">
                 <i class="fas fa-download mr-2"></i> Tải xuống
             </button>
-            <div class="w-px h-5 bg-gray-700 mx-2"></div>
+
+            <div class="w-px h-5 bg-[#CFC8BB] mx-0.5"></div>
+
             <!-- User Menu -->
-            <a id="header-account" href="pages/login.html" class="flex items-center ml-2 group" title="Đăng nhập để lưu lịch sử chỉnh sửa">
-                <span id="header-account-name" class="hidden sm:inline max-w-[140px] truncate text-sm text-gray-300 group-hover:text-white mr-2 transition-colors">Đăng nhập</span>
-                <span id="header-account-avatar" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center overflow-hidden text-xs font-bold text-white group-hover:ring-2 ring-blue-500 transition-all">
+            <a id="header-account" href="pages/login.html" class="flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-full hover:bg-[#E4DFD5] border border-transparent hover:border-[#CFC8BB] transition-colors group" title="Đăng nhập để lưu lịch sử chỉnh sửa">
+                <span id="header-account-name" class="hidden sm:inline max-w-[130px] truncate text-xs font-medium text-[#574F46] group-hover:text-[#1F1B17] transition-colors">Đăng nhập</span>
+                <span id="header-account-avatar" class="w-7.5 h-7.5 rounded-full bg-[#F6DFD4] border border-[#E6C3B3] flex items-center justify-center overflow-hidden text-[11px] font-semibold text-[#9A3412] group-hover:border-[#C2410C] transition-colors">
                     <i class="fas fa-user text-sm"></i>
                 </span>
             </a>
@@ -119,36 +51,28 @@
     </header>
 
     <!-- Main Workspace -->
-    <main class="flex-1 flex overflow-hidden">
-        
-        <!-- Canvas Area (Left) -->
-        <section class="flex-1 bg-gray-950 relative flex flex-col">
-            <!-- Top Toolbar inside canvas -->
-            <div class="absolute top-4 left-1/2 transform -translate-x-1/2 glass-panel px-4 py-2 rounded-full flex items-center z-10 shadow-xl">
-                <button class="text-gray-400 hover:text-blue-400 transition-colors text-sm font-medium flex items-center" id="btn-compare" title="Nhấn giữ để xem ảnh gốc">
-                    <i class="fas fa-columns mr-1"></i> So sánh
-                </button>
-            </div>
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden min-h-0">
 
-            <!-- Image Container (Empty State initially) -->
-            <div class="flex-1 p-8 flex items-center justify-center overflow-auto" id="canvas-container">
+        <!-- Canvas Area -->
+        <section class="flex-1 canvas-surface relative flex flex-col min-w-0 min-h-0">
+            <!-- Image Container -->
+            <div class="flex-1 p-6 sm:p-8 pb-16 flex items-center justify-center overflow-auto" id="canvas-container">
                 <!-- Dropzone UI -->
-                <div id="upload-dropzone" class="w-full max-w-lg border-2 border-dashed border-gray-700 rounded-2xl p-12 text-center hover:border-blue-500 hover:bg-gray-900/50 transition-all cursor-pointer group">
+                <div id="upload-dropzone" class="w-full max-w-md border-2 border-dashed border-[#C5BDB0] bg-[#F7F5F0] hover:border-[#C2410C] hover:bg-[#FAF8F4] rounded-2xl px-8 py-11 text-center shadow-[0_6px_24px_rgba(31,27,23,0.07)] transition-all cursor-pointer group">
                     <input type="file" id="file-upload-input" class="hidden" accept="image/png, image/jpeg, image/jpg">
-                    <div class="w-20 h-20 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-cloud-upload-alt text-3xl text-blue-500"></i>
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#FBEAE2] border border-[#EBC9B8] flex items-center justify-center text-[#C2410C] group-hover:bg-[#C2410C] group-hover:text-[#FAF8F4] group-hover:border-[#C2410C] group-hover:scale-105 transition-all">
+                        <i class="fas fa-cloud-upload-alt text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-200 mb-2">Tải ảnh lên để bắt đầu</h3>
-                    <p class="text-sm text-gray-500 mb-6">Hỗ trợ JPG, JPEG, PNG</p>
-                    <button type="button" id="btn-upload-select" class="px-6 py-2.5 bg-gray-800 hover:bg-gray-700 text-white rounded-lg font-medium shadow transition-colors">
+                    <h2 class="text-base font-semibold text-[#1F1B17] mb-1">Tải ảnh lên để bắt đầu</h2>
+                    <p class="text-xs text-[#756C61] mb-6">Kéo thả ảnh vào đây · Hỗ trợ JPG, JPEG, PNG</p>
+                    <button type="button" id="btn-upload-select" class="px-5 py-2.5 bg-[#C2410C] hover:bg-[#9A3412] text-[#FAF8F4] rounded-lg text-xs font-semibold shadow-sm shadow-[#C2410C]/20 transition-colors cursor-pointer">
                         Chọn tệp từ máy tính
                     </button>
                 </div>
-                
-                <!-- Mockup of an uploaded image (Hidden by default, shown for UI completeness) -->
-                <div id="image-preview-container" class="hidden relative shadow-2xl">
-                    <img id="image-preview" src="" alt="Workspace Image" class="max-w-full max-h-[80vh] rounded object-contain block" draggable="false">
-                    <!-- Crop Overlay -->
+
+                <!-- Image Preview + Crop Overlay -->
+                <div id="image-preview-container" class="hidden relative bg-[#F7F5F0] shadow-[0_14px_38px_rgba(31,27,23,0.18)] ring-1 ring-[#1F1B17]/15">
+                    <img id="image-preview" src="" alt="Workspace Image" class="max-w-full max-h-[calc(100vh-10rem)] object-contain block select-none" draggable="false">
                     <div id="crop-overlay" class="hidden">
                         <div id="crop-selection-box" class="hidden">
                             <div id="crop-size-badge"></div>
@@ -164,109 +88,116 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Bottom Compare Dock -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#F6F3ED]/95 border border-[#CFC8BB] px-4 py-1.5 rounded-full flex items-center z-10 shadow-[0_4px_14px_rgba(31,27,23,0.1)]">
+                <button type="button" class="text-[#443D36] hover:text-[#C2410C] transition-colors text-xs font-medium flex items-center gap-1.5 cursor-pointer select-none" id="btn-compare" title="Nhấn giữ để xem ảnh gốc">
+                    <i class="fas fa-columns"></i> So sánh ảnh gốc
+                </button>
+            </div>
         </section>
 
-        <!-- Sidebar Tools (Right) -->
-        <aside class="w-80 glass-panel border-l border-gray-800 flex flex-col z-20">
+        <!-- Sidebar Tools -->
+        <aside class="w-full md:w-[312px] lg:w-80 bg-[#EFECE5] border-t md:border-t-0 md:border-l border-[#D4CEC2] flex flex-col shrink-0 z-20 max-h-[45vh] md:max-h-none">
             <!-- Tabs Navigation -->
-            <div class="flex border-b border-gray-800 text-sm font-medium">
-                <button id="btn-tab-filters" class="flex-1 py-3 text-blue-400 border-b-2 border-blue-500 transition-colors">
-                    <i class="fas fa-sliders-h mr-2"></i>Filters
+            <div class="grid grid-cols-2 border-b border-[#D4CEC2] bg-[#E5E0D6] text-xs font-medium shrink-0">
+                <button id="btn-tab-filters" type="button" class="py-3 text-[#C2410C] border-b-2 border-[#C2410C] bg-[#EFECE5] hover:text-[#C2410C] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fas fa-sliders-h text-[11px]"></i> Bộ lọc
                 </button>
-                <button id="btn-tab-transform" class="flex-1 py-3 text-gray-400 border-b-2 border-transparent hover:text-gray-200 hover:bg-gray-800/50 transition-colors">
-                    <i class="fas fa-crop-alt mr-2"></i>Transform
+                <button id="btn-tab-transform" type="button" class="py-3 text-[#756C61] border-b-2 border-transparent hover:text-[#1F1B17] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fas fa-crop-alt text-[11px]"></i> Biến đổi
                 </button>
             </div>
 
             <!-- Scrollable Tools Content -->
             <div class="flex-1 overflow-y-auto">
-                
+
                 <!-- Filters Section -->
-                <div id="tab-filters" class="p-5 space-y-8">
-                    <!-- Basic Adjustments Section -->
-                    <div>
+                <div id="tab-filters" class="p-3.5 space-y-3.5">
+                    <!-- Basic Adjustments Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 space-y-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
+                        <h3 class="text-[11px] font-semibold text-[#756C61] uppercase tracking-wider">Điều chỉnh cơ bản</h3>
+
                         <!-- Brightness -->
-                        <div class="mb-5">
-                            <div class="flex justify-between text-sm mb-2">
-                                <span class="text-gray-300">Độ sáng (Brightness)</span>
-                                <span id="val-brightness" class="text-gray-400 text-xs">0</span>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="slider-brightness" class="text-xs font-medium text-[#3B342D]">Độ sáng</label>
+                                <span id="val-brightness" class="text-[11px] font-medium text-[#9A3412] bg-[#EAE5DC] px-2 py-0.5 rounded tabular-nums">0</span>
                             </div>
                             <input id="slider-brightness" type="range" min="-100" max="100" value="0" class="tool-slider">
                         </div>
-                        
+
                         <!-- Contrast -->
-                        <div class="mb-5">
-                            <div class="flex justify-between text-sm mb-2">
-                                <span class="text-gray-300">Độ tương phản</span>
-                                <span id="val-contrast" class="text-gray-400 text-xs">0</span>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="slider-contrast" class="text-xs font-medium text-[#3B342D]">Độ tương phản</label>
+                                <span id="val-contrast" class="text-[11px] font-medium text-[#9A3412] bg-[#EAE5DC] px-2 py-0.5 rounded tabular-nums">0</span>
                             </div>
                             <input id="slider-contrast" type="range" min="-100" max="100" value="0" class="tool-slider">
                         </div>
 
                         <!-- Blur -->
-                        <div class="mb-5">
-                            <div class="flex justify-between text-sm mb-2">
-                                <span class="text-gray-300">Làm mờ (Gaussian)</span>
-                                <span id="val-blur" class="text-gray-400 text-xs">0px</span>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="slider-blur" class="text-xs font-medium text-[#3B342D]">Làm mờ (Gaussian)</label>
+                                <span id="val-blur" class="text-[11px] font-medium text-[#9A3412] bg-[#EAE5DC] px-2 py-0.5 rounded tabular-nums">0px</span>
                             </div>
                             <input id="slider-blur" type="range" min="0" max="20" value="0" class="tool-slider">
                         </div>
                     </div>
 
-                    <!-- Instant Filters Section -->
-                    <div>
-                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">Hiệu ứng nhanh</h4>
-                        <div class="grid grid-cols-2 gap-3">
-                            <button id="btn-filter-grayscale" class="py-2 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors flex flex-col items-center justify-center h-16">
-                                <i class="fas fa-adjust mb-1 text-gray-400 transition-colors"></i>
+                    <!-- Instant Filters Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
+                        <h3 class="text-[11px] font-semibold text-[#756C61] uppercase tracking-wider mb-3">Hiệu ứng nhanh</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btn-filter-grayscale" type="button" class="h-9.5 px-3 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fas fa-adjust text-xs opacity-75"></i>
                                 Grayscale
                             </button>
-                            <button id="btn-filter-sharpen" class="py-2 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors flex flex-col items-center justify-center h-16">
-                                <i class="fas fa-magic mb-1 text-gray-400 transition-colors"></i>
+                            <button id="btn-filter-sharpen" type="button" class="h-9.5 px-3 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fas fa-magic text-xs opacity-75"></i>
                                 Sharpen
                             </button>
-                            <button id="btn-filter-edge" class="py-2 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors flex flex-col items-center justify-center h-16 col-span-2">
-                                <i class="fas fa-draw-polygon mb-1 text-gray-400 transition-colors"></i>
+                            <button id="btn-filter-edge" type="button" class="h-9.5 px-3 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center gap-2 col-span-2 cursor-pointer">
+                                <i class="fas fa-draw-polygon text-xs opacity-75"></i>
                                 Edge Detection
                             </button>
                         </div>
                     </div>
 
-                    <!-- Face Detection & Blur Section (Tuần 9-10) -->
-                    <div class="border-t border-gray-800 pt-5">
+                    <!-- Face Detection & Blur Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
                         <div class="flex items-center justify-between mb-3">
-                            <h4 class="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center">
-                                <i class="fas fa-user-shield mr-2"></i>Khuôn mặt (Face Blur)
-                            </h4>
-                            <span id="badge-faces-count" class="hidden text-xs bg-blue-500/20 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded-full font-medium">0 mặt</span>
+                            <h3 class="text-[11px] font-semibold text-[#C2410C] uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fas fa-user-shield"></i> Khuôn mặt (Face Blur)
+                            </h3>
+                            <span id="badge-faces-count" class="hidden text-[11px] bg-[#FBEAE2] text-[#9A3412] border border-[#EBC9B8] px-2 py-0.5 rounded-full font-medium tabular-nums">0 mặt</span>
                         </div>
 
-                        <!-- Action Buttons -->
-                        <div class="grid grid-cols-2 gap-3 mb-3">
-                            <button id="btn-filter-face-blur" class="py-2.5 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-xs text-gray-300 transition-colors flex flex-col items-center justify-center font-medium h-16">
-                                <i class="fas fa-user-secret mb-1 text-sm text-gray-400 transition-colors"></i>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button id="btn-filter-face-blur" type="button" class="h-9.5 px-2.5 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fas fa-user-secret text-xs opacity-75"></i>
                                 Làm mờ mặt
                             </button>
-                            <button id="btn-filter-face-box" class="py-2.5 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-xs text-gray-300 transition-colors flex flex-col items-center justify-center font-medium h-16">
-                                <i class="fas fa-vector-square mb-1 text-sm text-gray-400 transition-colors"></i>
+                            <button id="btn-filter-face-box" type="button" class="h-9.5 px-2.5 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fas fa-vector-square text-xs opacity-75"></i>
                                 Khung nhận diện
                             </button>
                         </div>
 
-                        <!-- Face Blur Settings -->
-                        <div id="face-blur-settings" class="space-y-3 bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                        <div id="face-blur-settings" class="space-y-3 bg-[#EFECE5] p-3 rounded-lg border border-[#DAD4C8]">
                             <div>
-                                <label class="block text-xs text-gray-400 mb-1">Kiểu làm mờ</label>
-                                <select id="select-face-blur-type" class="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-gray-200 outline-none focus:border-blue-500">
+                                <label for="select-face-blur-type" class="block text-xs font-medium text-[#574F46] mb-1.5">Kiểu làm mờ</label>
+                                <select id="select-face-blur-type" class="w-full bg-[#F7F5F0] border border-[#CFC8BB] rounded-lg px-2.5 py-1.5 text-xs text-[#3B342D] outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors">
                                     <option value="gaussian">Gaussian Blur (Làm mờ mịn)</option>
                                     <option value="pixelate">Pixelate (Hiệu ứng Mosaic che mặt)</option>
                                 </select>
                             </div>
 
                             <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-gray-400">Độ mờ khuôn mặt</span>
-                                    <span id="val-face-blur" class="text-gray-300">30%</span>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="slider-face-blur" class="text-xs font-medium text-[#574F46]">Độ mờ khuôn mặt</label>
+                                    <span id="val-face-blur" class="text-[11px] font-medium text-[#9A3412] bg-[#FBEAE2] px-1.5 py-0.5 rounded tabular-nums">30%</span>
                                 </div>
                                 <input id="slider-face-blur" type="range" min="5" max="100" value="30" class="tool-slider">
                             </div>
@@ -275,57 +206,66 @@
                 </div>
 
                 <!-- Transform Section -->
-                <div id="tab-transform" class="p-5 space-y-6 hidden">
-                    
-                        <!-- Rotate & Flip -->
-                        <div>
-                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Xoay & Lật</h4>
-                            <div class="grid grid-cols-4 gap-2">
-                                <button id="btn-rotate-left" class="bg-gray-800 p-2.5 rounded hover:bg-gray-700 text-gray-300 border border-gray-700 flex items-center justify-center transition-colors" title="Xoay trái 90°"><i class="fas fa-undo-alt"></i></button>
-                                <button id="btn-rotate-right" class="bg-gray-800 p-2.5 rounded hover:bg-gray-700 text-gray-300 border border-gray-700 flex items-center justify-center transition-colors" title="Xoay phải 90°"><i class="fas fa-redo-alt"></i></button>
-                                <button id="btn-flip-h" class="bg-gray-800 p-2.5 rounded hover:bg-gray-700 text-gray-300 border border-gray-700 flex items-center justify-center transition-colors" title="Lật ngang"><i class="fas fa-arrows-alt-h"></i></button>
-                                <button id="btn-flip-v" class="bg-gray-800 p-2.5 rounded hover:bg-gray-700 text-gray-300 border border-gray-700 flex items-center justify-center transition-colors" title="Lật dọc"><i class="fas fa-arrows-alt-v"></i></button>
+                <div id="tab-transform" class="p-3.5 space-y-3.5 hidden">
+                    <!-- Rotate & Flip Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
+                        <h3 class="text-[11px] font-semibold text-[#756C61] uppercase tracking-wider mb-3">Xoay &amp; Lật</h3>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button id="btn-rotate-left" type="button" class="h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] text-[#473F37] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer" title="Xoay trái 90°">
+                                <i class="fas fa-undo-alt"></i>
+                            </button>
+                            <button id="btn-rotate-right" type="button" class="h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] text-[#473F37] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer" title="Xoay phải 90°">
+                                <i class="fas fa-redo-alt"></i>
+                            </button>
+                            <button id="btn-flip-h" type="button" class="h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] text-[#473F37] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer" title="Lật ngang">
+                                <i class="fas fa-arrows-alt-h"></i>
+                            </button>
+                            <button id="btn-flip-v" type="button" class="h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] text-[#473F37] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer" title="Lật dọc">
+                                <i class="fas fa-arrows-alt-v"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Crop Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
+                        <h3 class="text-[11px] font-semibold text-[#756C61] uppercase tracking-wider mb-3">Cắt ảnh (Crop)</h3>
+                        <button id="btn-crop-toggle" type="button" class="w-full h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#473F37] transition-colors flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-crop-alt mr-2"></i> Chọn vùng cắt
+                        </button>
+                        <p id="crop-hint" class="hidden text-[11px] leading-relaxed text-[#574F46] bg-[#FBEAE2]/75 border border-[#EBC9B8] rounded-lg px-3 py-2 mt-2.5">
+                            Kéo trong khung để di chuyển, kéo 8 điểm góc/cạnh để chỉnh kích thước, hoặc kéo ngoài khung để tạo vùng mới.
+                        </p>
+                        <button id="btn-apply-crop" type="button" class="hidden w-full h-9.5 mt-2.5 bg-[#C2410C] hover:bg-[#9A3412] rounded-lg text-xs font-semibold text-[#FAF8F4] shadow-sm shadow-[#C2410C]/20 transition-colors flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-check mr-2"></i> Áp dụng cắt
+                        </button>
+                    </div>
+
+                    <!-- Resize Card -->
+                    <div class="bg-[#F7F5F0] border border-[#D9D3C7] rounded-xl p-3.5 shadow-[0_1px_3px_rgba(31,27,23,0.04)]">
+                        <h3 class="text-[11px] font-semibold text-[#756C61] uppercase tracking-wider mb-3">Kích thước (Resize)</h3>
+                        <div class="flex items-end gap-2 mb-3">
+                            <div class="flex-1">
+                                <label for="input-resize-w" class="block text-xs font-medium text-[#574F46] mb-1">Rộng (px)</label>
+                                <input id="input-resize-w" type="number" min="1" class="w-full h-9 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg px-2.5 text-xs text-[#1F1B17] tabular-nums outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors" value="1920">
+                            </div>
+                            <button id="btn-resize-lock" type="button" class="w-8 h-9 rounded-lg hover:bg-[#FBEAE2] flex items-center justify-center text-xs text-[#C2410C] transition-colors cursor-pointer shrink-0" title="Giữ nguyên tỉ lệ">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <div class="flex-1">
+                                <label for="input-resize-h" class="block text-xs font-medium text-[#574F46] mb-1">Cao (px)</label>
+                                <input id="input-resize-h" type="number" min="1" class="w-full h-9 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg px-2.5 text-xs text-[#1F1B17] tabular-nums outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors" value="1080">
                             </div>
                         </div>
-
-                        <!-- Crop -->
-                        <div>
-                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Cắt ảnh (Crop)</h4>
-                            <button id="btn-crop-toggle" class="w-full py-2 mb-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors flex items-center justify-center font-medium">
-                                <i class="fas fa-crop-alt mr-2"></i> Chọn vùng cắt
-                            </button>
-                            <p id="crop-hint" class="hidden text-xs text-gray-400 mb-2">Kéo trong khung để di chuyển, kéo 8 điểm góc/cạnh để chỉnh kích thước, hoặc kéo ngoài khung để tạo vùng mới</p>
-                            <button id="btn-apply-crop" class="hidden w-full py-2 bg-blue-600 hover:bg-blue-500 border border-blue-500 rounded-lg text-sm text-white font-medium transition-colors flex items-center justify-center">
-                                <i class="fas fa-check mr-2"></i> Áp dụng cắt
-                            </button>
-                        </div>
-
-                        <!-- Resize -->
-                        <div>
-                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Kích thước (Resize)</h4>
-                            <div class="flex items-center space-x-2 mb-3">
-                                <div class="flex-1">
-                                    <label class="block text-xs text-gray-400 mb-1">Rộng (px)</label>
-                                    <input id="input-resize-w" type="number" min="1" class="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-sm text-white outline-none focus:border-blue-500" value="1920">
-                                </div>
-                                <div class="flex items-center justify-center pt-5 text-gray-500">
-                                    <button id="btn-resize-lock" class="hover:text-gray-300 transition-colors text-blue-400"><i class="fas fa-link" title="Giữ nguyên tỉ lệ"></i></button>
-                                </div>
-                                <div class="flex-1">
-                                    <label class="block text-xs text-gray-400 mb-1">Cao (px)</label>
-                                    <input id="input-resize-h" type="number" min="1" class="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-sm text-white outline-none focus:border-blue-500" value="1080">
-                                </div>
-                            </div>
-                            <button id="btn-apply-resize" class="w-full py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors flex items-center justify-center">
-                                <i class="fas fa-compress-arrows-alt mr-2"></i> Đổi kích thước
-                            </button>
-                        </div>
+                        <button id="btn-apply-resize" type="button" class="w-full h-9.5 bg-[#EFECE5] hover:bg-[#E6E1D7] border border-[#D2CCC0] hover:border-[#BEB6A6] rounded-lg text-xs font-medium text-[#3B342D] transition-colors flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-compress-arrows-alt mr-2 text-[#C2410C]"></i> Đổi kích thước
+                        </button>
+                    </div>
                 </div>
             </div>
         </aside>
     </main>
 
     <!-- JavaScript (ES Modules) -->
-    <script type="module" src="./assets/js/main.js?v=8"></script>
+    <script type="module" src="./assets/js/main.js?v=11"></script>
 </body>
 </html>

@@ -69,12 +69,12 @@ function createElement(tag, className, text) {
 
 function renderEmptyState(container, message, showEditorLink) {
     const wrapper = createElement('div', 'text-center py-10');
-    const icon = createElement('div', 'inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-800 text-gray-500 mb-4');
-    icon.innerHTML = '<i class="fas fa-images text-2xl"></i>';
-    wrapper.append(icon, createElement('p', 'text-gray-400', message));
+    const icon = createElement('div', 'inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FBEAE2] border border-[#EBC9B8] text-[#C2410C] mb-3');
+    icon.innerHTML = '<i class="fas fa-images text-lg"></i>';
+    wrapper.append(icon, createElement('p', 'text-sm text-[#756C61]', message));
 
     if (showEditorLink) {
-        const link = createElement('a', 'inline-block mt-4 text-blue-400 hover:text-blue-300 font-medium', 'Bắt đầu chỉnh sửa ngay ');
+        const link = createElement('a', 'inline-block mt-3 text-xs text-[#C2410C] hover:text-[#9A3412] font-semibold transition-colors', 'Bắt đầu chỉnh sửa ngay ');
         link.href = '../index.html';
         link.insertAdjacentHTML('beforeend', '<i class="fas fa-arrow-right ml-1"></i>');
         wrapper.appendChild(link);
@@ -88,26 +88,26 @@ async function loadThumbnail(container, img, item) {
         trackObjectUrl(container, url);
         img.src = url;
     } catch {
-        img.replaceWith(createElement('div', 'w-full h-full flex items-center justify-center text-xs text-gray-500', 'Không tải được ảnh'));
+        img.replaceWith(createElement('div', 'w-full h-full flex items-center justify-center text-xs text-[#8C8275]', 'Không tải được ảnh'));
     }
 }
 
 function renderCard(container, item, { onDownload, onDelete }) {
-    const card = createElement('article', 'bg-gray-800/40 border border-gray-700 rounded-xl overflow-hidden flex flex-col');
+    const card = createElement('article', 'bg-[#FAF8F4] border border-[#D4CEC2] hover:border-[#C2410C]/50 hover:shadow-md rounded-xl overflow-hidden flex flex-col transition-all');
 
-    const thumbBox = createElement('div', 'h-40 bg-gray-950 flex items-center justify-center');
-    const img = createElement('img', 'max-w-full max-h-40 object-contain');
+    const thumbBox = createElement('div', 'h-38 bg-[#DCD6CB] border-b border-[#D4CEC2] flex items-center justify-center p-2');
+    const img = createElement('img', 'max-w-full max-h-full object-contain');
     img.alt = item.original_filename;
     thumbBox.appendChild(img);
     loadThumbnail(container, img, item);
 
-    const body = createElement('div', 'p-4 flex-1 flex flex-col gap-2');
-    const title = createElement('h4', 'text-sm font-semibold text-white truncate', item.original_filename);
+    const body = createElement('div', 'p-3.5 flex-1 flex flex-col gap-2');
+    const title = createElement('h4', 'text-xs font-semibold text-[#1F1B17] truncate', item.original_filename);
     title.title = item.original_filename;
 
     const info = createElement(
         'p',
-        'text-xs text-gray-400',
+        'text-[11px] text-[#756C61] tabular-nums',
         `${item.width}×${item.height}px · ${formatFileSize(item.file_size)} · ${formatDateTime(item.created_at)}`
     );
 
@@ -115,16 +115,16 @@ function renderCard(container, item, { onDownload, onDelete }) {
     const labels = describeEdits(item.edits);
     if (item.faces_detected > 0) labels.push(`${item.faces_detected} khuôn mặt`);
     (labels.length ? labels : ['Không chỉnh sửa']).forEach((label) => {
-        tags.appendChild(createElement('span', 'text-[11px] px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30', label));
+        tags.appendChild(createElement('span', 'text-[11px] px-2 py-0.5 rounded-md bg-[#FBEAE2] text-[#9A3412] border border-[#EBC9B8] font-medium', label));
     });
 
     const actions = createElement('div', 'flex gap-2 mt-auto pt-2');
-    const downloadBtn = createElement('button', 'flex-1 py-1.5 text-xs rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors');
+    const downloadBtn = createElement('button', 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-[#FAF8F4] shadow-xs transition-colors cursor-pointer');
     downloadBtn.type = 'button';
     downloadBtn.innerHTML = '<i class="fas fa-download mr-1"></i> Tải xuống';
     downloadBtn.addEventListener('click', () => onDownload(item, downloadBtn));
 
-    const deleteBtn = createElement('button', 'px-3 py-1.5 text-xs rounded-lg bg-gray-700 hover:bg-red-600 text-gray-200 transition-colors');
+    const deleteBtn = createElement('button', 'px-2.5 py-1.5 text-xs rounded-lg bg-[#EFECE5] hover:bg-[#FEE2E2] hover:text-[#B91C1C] hover:border-[#FECACA] border border-[#CFC8BB] text-[#574F46] transition-colors cursor-pointer');
     deleteBtn.type = 'button';
     deleteBtn.title = 'Xóa bản ghi';
     deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
@@ -153,5 +153,5 @@ export function renderHistoryList(container, items, handlers, { emptyMessage, sh
 
 export function renderHistoryMessage(container, message) {
     releaseObjectUrls(container);
-    container.replaceChildren(createElement('p', 'text-center text-gray-400 py-10', message));
+    container.replaceChildren(createElement('p', 'text-center text-sm text-[#756C61] py-10', message));
 }

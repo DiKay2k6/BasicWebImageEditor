@@ -15,7 +15,7 @@ function getOriginalBadge(previewContainer) {
     if (!badge && previewContainer) {
         badge = document.createElement('div');
         badge.id = 'original-badge';
-        badge.className = 'absolute top-4 right-4 bg-blue-600/90 text-white text-xs px-3 py-1.5 rounded shadow-lg font-medium tracking-wide z-20';
+        badge.className = 'absolute top-3 right-3 bg-[#1F1B17]/90 text-[#FAF8F4] text-[11px] px-2.5 py-1 rounded-md font-medium tracking-wide shadow-md z-20';
         badge.textContent = 'Bản gốc';
         previewContainer.appendChild(badge);
     }
@@ -33,8 +33,8 @@ export function initCompareAndDownload() {
         updateCropOverlayVisibility();
 
         if (btnCompare) {
-            btnCompare.classList.toggle('text-blue-400', isComparing);
-            btnCompare.classList.toggle('text-gray-400', !isComparing);
+            btnCompare.classList.toggle('text-[#C2410C]', isComparing);
+            btnCompare.classList.toggle('text-[#443D36]', !isComparing);
         }
         const badge = getOriginalBadge(previewContainer);
         if (badge) badge.classList.toggle('hidden', !isComparing);

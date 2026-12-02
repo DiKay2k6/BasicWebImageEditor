@@ -97,18 +97,25 @@ export function initUpload({ onNewImageLoaded }) {
             }
         });
 
+        const setDragActive = (active) => {
+            dropzone.classList.toggle('border-[#C2410C]', active);
+            dropzone.classList.toggle('bg-[#FBEAE2]/50', active);
+            dropzone.classList.toggle('border-[#C5BDB0]', !active);
+            dropzone.classList.toggle('bg-[#F7F5F0]', !active);
+        };
+
         dropzone.addEventListener('dragover', (e) => {
             e.preventDefault();
-            dropzone.classList.add('border-blue-500');
+            setDragActive(true);
         });
 
         dropzone.addEventListener('dragleave', () => {
-            dropzone.classList.remove('border-blue-500');
+            setDragActive(false);
         });
 
         dropzone.addEventListener('drop', (e) => {
             e.preventDefault();
-            dropzone.classList.remove('border-blue-500');
+            setDragActive(false);
             if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
                 handleFile(e.dataTransfer.files[0]);
             }

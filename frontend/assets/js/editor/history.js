@@ -17,10 +17,11 @@ let restoreState = null;
 function setHistoryButtonState(btn, isEnabled) {
     if (!btn) return;
     btn.disabled = !isEnabled;
-    btn.classList.toggle('opacity-50', !isEnabled);
+    btn.classList.toggle('opacity-40', !isEnabled);
     btn.classList.toggle('cursor-not-allowed', !isEnabled);
-    btn.classList.toggle('hover:text-white', isEnabled);
-    btn.classList.toggle('hover:bg-gray-800', isEnabled);
+    btn.classList.toggle('cursor-pointer', isEnabled);
+    btn.classList.toggle('hover:text-[#1F1B17]', isEnabled);
+    btn.classList.toggle('hover:bg-[#F7F5F0]', isEnabled);
 }
 
 export function updateUndoRedoUI() {

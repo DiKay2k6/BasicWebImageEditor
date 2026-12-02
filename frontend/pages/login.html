@@ -3,59 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Image Editor - Đăng nhập</title>
+    <title>ImageEditor - Đăng nhập</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center relative overflow-x-hidden px-4">
-    <!-- Background Decor -->
-    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
-    <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
-    <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+<body class="canvas-surface text-[#3B342D] min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-sm">
+        <!-- Brand -->
+        <a href="../index.html" class="inline-flex items-center gap-2.5 mb-6 group">
+            <div class="w-8 h-8 rounded-lg bg-[#C2410C] flex items-center justify-center text-[#FAF8F4] text-xs shadow-sm shadow-[#C2410C]/25">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <span class="font-semibold text-sm tracking-tight text-[#1F1B17] group-hover:text-[#C2410C] transition-colors">ImageEditor</span>
+        </a>
 
-    <div class="glass-dark p-8 rounded-2xl shadow-2xl w-full max-w-md relative z-10">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Welcome Back</h1>
-            <p class="text-gray-400 mt-2">Đăng nhập để tiếp tục chỉnh sửa ảnh</p>
-        </div>
-
-        <form id="login-form" class="space-y-6" novalidate>
-            <div>
-                <label for="login-email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-envelope text-gray-400"></i>
-                    </div>
-                    <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254" class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500" placeholder="your@email.com">
-                </div>
+        <!-- Auth Card -->
+        <div class="bg-[#F7F5F0] border border-[#CFC8BB] rounded-2xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(31,27,23,0.09)]">
+            <div class="mb-6">
+                <h1 class="text-lg font-semibold text-[#1F1B17]">Đăng nhập</h1>
+                <p class="text-xs text-[#756C61] mt-1">Tiếp tục chỉnh sửa ảnh và đồng bộ lịch sử của bạn</p>
             </div>
 
-            <div>
-                <label for="login-password" class="block text-sm font-medium text-gray-300 mb-2">Mật khẩu</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-lock text-gray-400"></i>
+            <form id="login-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="login-email" class="block text-xs font-medium text-[#473F37] mb-1.5">Email</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254" class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none" placeholder="your@email.com">
                     </div>
-                    <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" class="w-full pl-10 pr-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-white placeholder-gray-500" placeholder="••••••••">
                 </div>
-                <div class="flex justify-end mt-2">
-                    <button type="button" id="btn-forgot-password" class="text-sm text-blue-400 hover:text-blue-300 transition-colors">Quên mật khẩu?</button>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="login-password" class="block text-xs font-medium text-[#473F37]">Mật khẩu</label>
+                        <button type="button" id="btn-forgot-password" class="text-xs text-[#C2410C] hover:text-[#9A3412] font-medium transition-colors cursor-pointer">Quên mật khẩu?</button>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-xs text-[#8C8275]"></i>
+                        </div>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" class="w-full pl-9 pr-3 py-2.5 bg-[#EFECE5] focus:bg-[#FAF8F4] border border-[#CFC8BB] rounded-lg text-sm text-[#1F1B17] placeholder-[#8C8275] focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors outline-none" placeholder="••••••••">
+                    </div>
                 </div>
+
+                <p id="login-message" class="hidden text-xs text-[#B91C1C]" role="alert"></p>
+
+                <button id="btn-login" type="submit" class="w-full py-2.5 bg-[#C2410C] hover:bg-[#9A3412] rounded-lg text-sm font-semibold text-[#FAF8F4] shadow-sm shadow-[#C2410C]/20 transition-colors cursor-pointer">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-[#E2DDD3] text-center text-xs text-[#756C61]">
+                Chưa có tài khoản?
+                <a id="link-register" href="register.html" class="text-[#C2410C] hover:text-[#9A3412] font-semibold transition-colors ml-1">Đăng ký ngay</a>
             </div>
-
-            <p id="login-message" class="hidden text-sm text-red-400" role="alert"></p>
-
-            <button id="btn-login" type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl font-semibold text-white shadow-lg transform hover:-translate-y-0.5 transition-all focus:ring-4 focus:ring-blue-500/50">
-                Đăng Nhập
-            </button>
-        </form>
-
-        <div class="mt-8 text-center">
-            <p class="text-gray-400">Chưa có tài khoản? <a id="link-register" href="register.html" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">Đăng ký ngay</a></p>
         </div>
 
-        <div class="mt-6 text-center">
-            <a href="../index.html" class="text-sm text-gray-500 hover:text-gray-300 transition-colors"><i class="fas fa-arrow-left mr-2"></i>Quay lại Editor (Khách)</a>
+        <div class="mt-5 text-center">
+            <a href="../index.html" class="text-xs text-[#635A50] hover:text-[#1F1B17] transition-colors">
+                <i class="fas fa-arrow-left mr-1.5"></i>Quay lại Editor (Khách)
+            </a>
         </div>
     </div>
 

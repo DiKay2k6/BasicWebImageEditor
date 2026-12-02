@@ -15,6 +15,17 @@ import {
     commitStateChange
 } from './history.js';
 
+function updateSliderTrack(slider) {
+    if (!slider) return;
+    const min = Number(slider.min || 0);
+    const max = Number(slider.max || 100);
+    const val = Number(slider.value || 0);
+    const pct = ((val - min) / (max - min)) * 100;
+    const anchor = min < 0 ? ((0 - min) / (max - min)) * 100 : 0;
+    slider.style.setProperty('--fill-start', `${Math.min(anchor, pct)}%`);
+    slider.style.setProperty('--fill-end', `${Math.max(anchor, pct)}%`);
+}
+
 export function syncFilterUIFromState() {
     const sliderBrightness = document.getElementById('slider-brightness');
     const valBrightness = document.getElementById('val-brightness');
@@ -36,14 +47,17 @@ export function syncFilterUIFromState() {
     if (sliderBrightness && valBrightness) {
         sliderBrightness.value = filterState.brightness;
         valBrightness.textContent = String(filterState.brightness);
+        updateSliderTrack(sliderBrightness);
     }
     if (sliderContrast && valContrast) {
         sliderContrast.value = filterState.contrast;
         valContrast.textContent = String(filterState.contrast);
+        updateSliderTrack(sliderContrast);
     }
     if (sliderBlur && valBlur) {
         sliderBlur.value = filterState.blur;
         valBlur.textContent = `${filterState.blur}px`;
+        updateSliderTrack(sliderBlur);
     }
 
     if (btnGrayscale) toggleFilterButton(btnGrayscale, filterState.grayscale);
@@ -56,6 +70,7 @@ export function syncFilterUIFromState() {
     if (sliderFaceBlur && valFaceBlur) {
         sliderFaceBlur.value = filterState.faceBlurStrength || 30;
         valFaceBlur.textContent = `${filterState.faceBlurStrength || 30}%`;
+        updateSliderTrack(sliderFaceBlur);
     }
     if (badgeFaces) {
         if ((filterState.faceBlur || filterState.faceDetectBox) && filterState.facesDetected >= 0) {
@@ -72,12 +87,15 @@ function bindFilterSlider(sliderId, labelId, stateKey, suffix = '', shouldProces
     const label = document.getElementById(labelId);
     if (!slider || !label) return;
 
+    updateSliderTrack(slider);
+
     slider.addEventListener('input', (e) => {
         if (!uploadState.file) return;
         // Ghi nhớ trạng thái ngay trước thay đổi đầu tiên (hỗ trợ cả kéo chuột, chạm và phím mũi tên)
         captureStateBeforeChange();
         filterState[stateKey] = Number(e.target.value);
         label.textContent = `${e.target.value}${suffix}`;
+        updateSliderTrack(slider);
     });
     slider.addEventListener('change', () => {
         if (!uploadState.file) {

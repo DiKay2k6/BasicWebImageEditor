@@ -154,10 +154,10 @@ export function isDefaultState() {
 export function toggleFilterButton(btn, isActive) {
     if (!btn) return;
     if (isActive) {
-        btn.classList.add('border-blue-500', 'bg-blue-600/20', 'text-blue-400');
-        btn.classList.remove('border-gray-700', 'bg-gray-800', 'text-gray-300');
+        btn.classList.add('border-[#C2410C]', 'bg-[#FBEAE2]', 'hover:bg-[#F7DCD0]', 'text-[#9A3412]');
+        btn.classList.remove('border-[#D2CCC0]', 'hover:border-[#BEB6A6]', 'bg-[#EFECE5]', 'hover:bg-[#E6E1D7]', 'text-[#473F37]');
     } else {
-        btn.classList.remove('border-blue-500', 'bg-blue-600/20', 'text-blue-400');
-        btn.classList.add('border-gray-700', 'bg-gray-800', 'text-gray-300');
+        btn.classList.remove('border-[#C2410C]', 'bg-[#FBEAE2]', 'hover:bg-[#F7DCD0]', 'text-[#9A3412]');
+        btn.classList.add('border-[#D2CCC0]', 'hover:border-[#BEB6A6]', 'bg-[#EFECE5]', 'hover:bg-[#E6E1D7]', 'text-[#473F37]');
     }
 }

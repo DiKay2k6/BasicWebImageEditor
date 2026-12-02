@@ -19,8 +19,8 @@ export function setFormMessage(element, message, type = 'error') {
     if (!element) return;
     element.textContent = message || '';
     element.classList.toggle('hidden', !message);
-    element.classList.toggle('text-red-400', type === 'error');
-    element.classList.toggle('text-green-400', type === 'success');
+    element.classList.toggle('text-[#B91C1C]', type === 'error');
+    element.classList.toggle('text-[#15803D]', type === 'success');
 }
 
 // Chỉ cho phép chuyển hướng tới các trang nội bộ đã biết (chống open-redirect qua ?next=)

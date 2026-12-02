@@ -16,10 +16,10 @@ function updateSaveButtonUI() {
     if (!btnSave) return;
 
     if (savedHistoryId) {
-        btnSave.innerHTML = '<i class="fas fa-sync-alt mr-2"></i> Cập nhật';
+        btnSave.innerHTML = '<i class="fas fa-sync-alt mr-2 text-[#C2410C]"></i> Cập nhật';
         btnSave.title = 'Cập nhật thay đổi mới nhất vào ảnh vừa lưu trong lịch sử';
     } else {
-        btnSave.innerHTML = '<i class="fas fa-cloud-upload-alt mr-2"></i> Lưu';
+        btnSave.innerHTML = '<i class="fas fa-cloud-upload-alt mr-2 text-[#C2410C]"></i> Lưu';
         btnSave.title = 'Lưu ảnh đã chỉnh sửa vào lịch sử (cần đăng nhập)';
     }
 }
