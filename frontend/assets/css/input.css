@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-[#E5E0D6] text-[#3B342D] font-sans antialiased selection:bg-[#FBEAE2] selection:text-[#9A3412];
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7bfaf;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aba18f;
+  }
+}
+
+/* Warm Stone Studio Canvas Backdrop */
+.canvas-surface {
+  background-color: #dcd6cb;
+  background-image: radial-gradient(rgba(45, 38, 30, 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Precision Warm Stone Range Slider */
+.tool-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #d4cec2 var(--fill-start, 0%),
+    #c2410c var(--fill-start, 0%),
+    #c2410c var(--fill-end, 0%),
+    #d4cec2 var(--fill-end, 0%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.tool-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #faf8f4;
+  border: 2.5px solid #c2410c;
+  box-shadow: 0 1px 4px rgba(31, 27, 23, 0.22);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tool-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14), 0 1px 4px rgba(31, 27, 23, 0.22);
+}
+
+.tool-slider:active::-webkit-slider-thumb,
+.tool-slider:focus-visible::-webkit-slider-thumb {
+  background: #c2410c;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.2);
+}
+
+.tool-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #faf8f4;
+  border: 2.5px solid #c2410c;
+  box-shadow: 0 1px 4px rgba(31, 27, 23, 0.22);
+  cursor: pointer;
+}
+
+/* Crop Overlay & Selection Box */
+#crop-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 15;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#crop-selection-box {
+  position: absolute;
+  border: 2px solid #faf8f4;
+  background-color: transparent;
+  box-shadow: 0 0 0 9999px rgba(31, 27, 23, 0.56);
+  cursor: move;
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+/* Rule-of-thirds grid inside crop frame */
+#crop-selection-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, transparent 33.2%, rgba(250, 248, 244, 0.35) 33.2%, rgba(250, 248, 244, 0.35) 33.5%, transparent 33.5%, transparent 66.5%, rgba(250, 248, 244, 0.35) 66.5%, rgba(250, 248, 244, 0.35) 66.8%, transparent 66.8%),
+    linear-gradient(to bottom, transparent 33.2%, rgba(250, 248, 244, 0.35) 33.2%, rgba(250, 248, 244, 0.35) 33.5%, transparent 33.5%, transparent 66.5%, rgba(250, 248, 244, 0.35) 66.5%, rgba(250, 248, 244, 0.35) 66.8%, transparent 66.8%);
+  pointer-events: none;
+}
+
+.crop-handle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background-color: #faf8f4;
+  border: 2px solid #c2410c;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(31, 27, 23, 0.45);
+  z-index: 20;
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.crop-handle[data-handle="nw"] { top: -5.5px; left: -5.5px; cursor: nwse-resize; }
+.crop-handle[data-handle="n"]  { top: -5.5px; left: calc(50% - 5.5px); cursor: ns-resize; }
+.crop-handle[data-handle="ne"] { top: -5.5px; right: -5.5px; cursor: nesw-resize; }
+.crop-handle[data-handle="e"]  { top: calc(50% - 5.5px); right: -5.5px; cursor: ew-resize; }
+.crop-handle[data-handle="se"] { bottom: -5.5px; right: -5.5px; cursor: nwse-resize; }
+.crop-handle[data-handle="s"]  { bottom: -5.5px; left: calc(50% - 5.5px); cursor: ns-resize; }
+.crop-handle[data-handle="sw"] { bottom: -5.5px; left: -5.5px; cursor: nesw-resize; }
+.crop-handle[data-handle="w"]  { top: calc(50% - 5.5px); left: -5.5px; cursor: ew-resize; }
+
+#crop-size-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: rgba(31, 27, 23, 0.9);
+  border: 1px solid rgba(250, 248, 244, 0.18);
+  color: #faf8f4;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(31, 27, 23, 0.35);
+  z-index: 25;
+}
